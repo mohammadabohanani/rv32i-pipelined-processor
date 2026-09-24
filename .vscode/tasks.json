@@ -8,7 +8,8 @@
             "description": "Which testbench do you want to run?",
             "options": [
                 "ALU_tb",
-                "MUX2_tb"
+                "MUX2_tb",
+                "RegisterFile_tb"
             ],
             "default": "ALU_tb"
         }
@@ -18,7 +19,7 @@
         {
             "label": "Run SystemVerilog Simulation",
             "type": "shell",
-            "command": "if [ '${input:testbench}' = 'ALU_tb' ]; then iverilog -g2012 -o sim.out ALU/ALU.sv ALU/ALU_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer ALU_tb.vcd; elif [ '${input:testbench}' = 'MUX2_tb' ]; then iverilog -g2012 -o sim.out MUX2TO1/MUX2.sv MUX2TO1/MUX2_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer MUX2_tb.vcd; fi",
+            "command": "if [ '${input:testbench}' = 'ALU_tb' ]; then iverilog -g2012 -o sim.out ALU/ALU.sv ALU/ALU_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer ALU_tb.vcd; elif [ '${input:testbench}' = 'MUX2_tb' ]; then iverilog -g2012 -o sim.out MUX2TO1/MUX2.sv MUX2TO1/MUX2_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer MUX2_tb.vcd; elif [ '${input:testbench}' = 'RegisterFile_tb' ]; then iverilog -g2012 -o sim.out RegisterFile/RegisterFile.sv RegisterFile/RegisterFile_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer RegisterFile_tb.vcd; fi",
             "group": {
                 "kind": "build",
                 "isDefault": true
