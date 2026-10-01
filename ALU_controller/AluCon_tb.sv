@@ -18,7 +18,7 @@ module con_tb;
 
      begin
 
-        #5;
+        #0;
         if (res == expected) begin
             $display("pass!");
         end

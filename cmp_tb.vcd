@@ -1,0 +1,65 @@
+$date
+	Thu Oct  1 07:59:19 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module comparator_tb $end
+$var wire 1 ! less_unsigned $end
+$var wire 1 " less $end
+$var wire 1 # equal $end
+$var reg 32 $ operandA [31:0] $end
+$var reg 32 % operandB [31:0] $end
+$scope module dut $end
+$var wire 32 & operandA [31:0] $end
+$var wire 32 ' operandB [31:0] $end
+$var reg 1 # equal $end
+$var reg 1 " less $end
+$var reg 1 ! less_unsigned $end
+$upscope $end
+$scope task check $end
+$var reg 1 ( expected1 $end
+$var reg 1 ) expected2 $end
+$var reg 1 * expected3 $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+0*
+0)
+1(
+b101 '
+b101 &
+b101 %
+b101 $
+1#
+0"
+0!
+$end
+#11
+1"
+1!
+0#
+1*
+1)
+0(
+b1000 %
+b1000 '
+b11 $
+b11 &
+#22
+0!
+1"
+0*
+b101 %
+b101 '
+b11111111111111111111111111111011 $
+b11111111111111111111111111111011 &
+#33

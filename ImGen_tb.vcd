@@ -1,0 +1,39 @@
+$date
+	Sat Sep 26 14:04:47 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module gen_tb $end
+$var wire 32 ! imm [31:0] $end
+$var reg 32 " instruction [31:0] $end
+$scope module dut $end
+$var wire 32 # instruction [31:0] $end
+$var reg 32 $ imm [31:0] $end
+$upscope $end
+$scope task check $end
+$var reg 32 % expected [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b1010 %
+b1010 $
+b101000110000001010010011 #
+b101000110000001010010011 "
+b1010 !
+$end
+#15
+b11111111111111111111111111110110 !
+b11111111111111111111111111110110 $
+b11111111111111111111111111110110 %
+b11111111011000110000001010010011 "
+b11111111011000110000001010010011 #
+#30
