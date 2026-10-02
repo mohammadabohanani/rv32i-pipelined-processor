@@ -1,9 +1,9 @@
 module comparator_tb;
     logic [31 : 0] operandA;
     logic [31 : 0] operandB;
+    logic BrUn;
     logic equal;
     logic less;
-    logic less_unsigned;
 
 
     comparator dut(
@@ -11,14 +11,14 @@ module comparator_tb;
         .operandB(operandB),
         .equal(equal),
         .less(less),
-        .less_unsigned(less_unsigned)
+        .BrUn(BrUn)
     );
 
 
-    task check (input logic expected1, expected2, expected3);
+    task check (input logic expected1, expected2);
 
         #1;
-        if (equal == expected1 && less == expected2 && less_unsigned == expected3) begin
+        if (equal == expected1 && less == expected2) begin
             $display("passed!");
         end
         else begin
@@ -34,19 +34,22 @@ module comparator_tb;
 
         operandA = 5;
         operandB = 5;
-        check(1,0,0);
+        BrUn = 0;
+        check(1,0);
 
         #10;
 
         operandA = 3;
         operandB = 8;
-        check(0,1,1);
+        BrUn = 1;
+        check(0,1);
 
         #10;
 
         operandA = -5;
         operandB = 5;
-        check(0, 1, 0);
+        BrUn = 0;
+        check(0, 1);
         #10;
 
         $finish;
