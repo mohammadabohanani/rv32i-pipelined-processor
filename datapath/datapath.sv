@@ -5,11 +5,11 @@ module datapath (
     input logic [1 : 0] ALU0,
     input logic Asel,
     input logic Bsel,
-    input logic write_enable,
+    input logic Mem_write,
     input logic [1 : 0] Wbsel,
     output logic [31 : 0]instruction,
     output logic BrEq,
-    output logic BrLT    
+    output logic BrLT
 );
 
     // PC
