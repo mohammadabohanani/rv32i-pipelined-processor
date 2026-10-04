@@ -55,7 +55,7 @@ module datapath (
         .select(PCsel)
     );
 
-    PC pc (
+    PC program_counter (
         .next_address(mux_to_pc),
         .current_address(pc_to_counter),
         .clk(clk),
@@ -80,7 +80,7 @@ module datapath (
     //decode
 
     // Register file
-    RegisterFile regs(
+    registers regs(
         .Rd(AddrD),
         .Ra(AddrA),
         .Rb(AddrB),
@@ -123,14 +123,14 @@ module datapath (
         .select(Bsel)
     );
 
-    ALU_controller alu_ctrl(
+    con alu_ctrl(
         .res(alucon_to_alu),
-        .ALU0(ALU0),
+        .ALUO(ALU0),
         .func3(f3),
         .func7(f7)
     );
 
-    ALU alu(
+    alu alu(
         .operand_a(muxA_to_ALU),
         .operand_b(muxB_to_ALU),
         .alu_result(ALU_to_DMEM),
@@ -140,7 +140,7 @@ module datapath (
     ////////////////////////////////////////////
     //memory access
 
-    DMEM dmem(
+    data_memory dmem(
         .address(ALU_to_DMEM),
         .write_data(RegisterFileB_to_cmp),
         .read_data(DMEM_output),
