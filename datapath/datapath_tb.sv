@@ -30,8 +30,16 @@ module datapath_tb();
         rst = 1;
         
 
-        PCsel = 0; RegWrite = 0; BrUn = 0; Asel = 0; Bsel = 0; 
-        Mem_write = 0; ALU0 = 2'b00; Wbsel = 2'b00; f3 = 3'b000; f7 = 0;
+        PCsel = 0;
+        RegWrite = 0; 
+        BrUn = 0; 
+        Asel = 0; 
+        Bsel = 0; 
+        Mem_write = 0; 
+        ALU0 = 2'b00; 
+        Wbsel = 2'b00; 
+        f3 = 3'b000; 
+        f7 = 0;
         
         #10; 
         rst = 0;
@@ -48,6 +56,17 @@ module datapath_tb();
         RegWrite  = 1;
         
         #10;
+
+        PCsel     = 0;
+        RegWrite  = 1;
+        BrUn      = 0;
+        Asel      = 0;  // Selects rs1 (register x1)
+        Bsel      = 0;  // Selects rs2 (register x2)
+        Mem_write = 0;
+        ALU0      = 2'b00; // Selects standard ALU addition operation
+        Wbsel     = 2'b00; // Selects ALU output for register writeback
+        f3        = 3'b000;
+        f7        = 7'b0000000; // Standard add (not subtract)
         
         $finish;
     end
