@@ -23,50 +23,39 @@ module datapath_tb();
 
 
     initial begin
-        $dumpfile("datapath_tb");
+        $dumpfile("datapath_tb.vcd");
         $dumpvars(0, datapath_tb);
 
         clk = 0;
         rst = 1;
-        
-
-        PCsel = 0;
-        RegWrite = 0; 
-        BrUn = 0; 
-        Asel = 0; 
-        Bsel = 0; 
-        Mem_write = 0; 
-        ALU0 = 2'b00; 
-        Wbsel = 2'b00; 
-        f3 = 3'b000; 
-        f7 = 0;
-        
-        #10; 
+        #5;
+        #0;
         rst = 0;
-
-        #10;
-        PCsel     = 0;
-        Asel      = 1;
-        Bsel      = 1;
-        ALU0      = 2'b10;
-        f3        = 3'b000;
-        f7        = 0;
-        Mem_write = 0;
-        Wbsel     = 2'b01;
-        RegWrite  = 1;
-        
-        #10;
-
         PCsel     = 0;
         RegWrite  = 1;
         BrUn      = 0;
-        Asel      = 0;  // Selects rs1 (register x1)
-        Bsel      = 0;  // Selects rs2 (register x2)
+        Asel      = 0;
+        Bsel      = 1;
         Mem_write = 0;
-        ALU0      = 2'b00; // Selects standard ALU addition operation
-        Wbsel     = 2'b00; // Selects ALU output for register writeback
+        ALU0      = 2'b00;
+        Wbsel     = 1;
         f3        = 3'b000;
-        f7        = 7'b0000000; // Standard add (not subtract)
+        f7        = 7'b0000000;
+
+        #10;
+
+        PCsel     = 0;
+        RegWrite  = 1;      // Enable writing to the Register File
+        BrUn      = 0;
+        Asel      = 0;      // Route rs1 (x7) into ALU input A
+        Bsel      = 0;      // Route rs2 (x7) into ALU input B
+        Mem_write = 0;
+        ALU0      = 2'b00;  // Command the ALU to perform addition
+        Wbsel     = 1;  // Route the ALU result to the Register File write data
+        f3        = 3'b000;
+        f7        = 7'b0000000;
+
+        #20;
         
         $finish;
     end
