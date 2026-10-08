@@ -53,7 +53,9 @@ module cpu(
         .Bsel(Bsel),
         .Mem_write(Mem_write),
         .Wbsel(Wbsel),
-        .ALU0(ALU0)
+        .ALU0(ALU0),
+        .BrEq(br_eq),
+        .BrLT(br_lt)
     );
 
 

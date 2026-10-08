@@ -16,10 +16,7 @@ module cpu_tb;
 
         clk = 0;
         rst = 1;
-
-        repeat(2) @(posedge clk);
-        
-        @(negedge clk);
+        #20;
         rst = 0;
         
         #200;

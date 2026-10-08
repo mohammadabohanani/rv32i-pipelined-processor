@@ -2,6 +2,8 @@ module control_unit(
     input  logic [6:0] opcode,
     input  logic [2:0] funct3,
     input  logic funct7,
+    input logic BrEq,
+    input logic BrLT,
     output logic PCsel,
     output logic RegWrite,
     output logic BrUn,
@@ -63,6 +65,39 @@ module control_unit(
                 Mem_write = 1;
                 ALU0      = 0;
             end
+
+            // Branch
+
+
+            7'b1100011: begin 
+            RegWrite  = 0;
+            Mem_write = 0;
+            Asel      = 1;
+            Bsel      = 1;
+            Wbsel     = 0;
+            
+
+            if (funct3 == 6 || funct3 == 7) begin
+                BrUn = 1;
+            end
+
+            else begin
+                BrUn = 0;
+            end
+
+
+            
+            PCsel = 0;
+            
+            case (funct3)
+                3'b000: if (BrEq)  PCsel = 1; // beq: Branch if Equal
+                3'b001: if (!BrEq) PCsel = 1; // bne: Branch if Not Equal
+                3'b100: if (BrLT)  PCsel = 1; // blt: Branch if Less Than
+                3'b101: if (!BrLT) PCsel = 1; // bge: Branch if Greater or Equal
+                3'b110: if (BrLT)  PCsel = 1; // bltu: Branch if Less Than Unsigned
+                3'b111: if (!BrLT) PCsel = 1; // bgeu: Branch if Greater/Eq Unsigned
+            endcase
+        end
 
             // Jump
             7'b1101111: begin
