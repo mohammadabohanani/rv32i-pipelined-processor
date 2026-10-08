@@ -1,0 +1,267 @@
+$date
+	Thu Oct  8 10:37:53 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module cpu_tb $end
+$var reg 1 ! clk $end
+$var reg 1 " rst $end
+$scope module dut $end
+$var wire 1 ! clk $end
+$var wire 1 " rst $end
+$var wire 7 # opcode [6:0] $end
+$var wire 32 $ inst [31:0] $end
+$var wire 1 % func7 $end
+$var wire 3 & func3 [2:0] $end
+$var wire 1 ' br_lt $end
+$var wire 1 ( br_eq $end
+$var wire 2 ) Wbsel [1:0] $end
+$var wire 1 * RegWrite $end
+$var wire 1 + PCsel $end
+$var wire 1 , Mem_write $end
+$var wire 1 - Bsel $end
+$var wire 1 . BrUn $end
+$var wire 1 / Asel $end
+$var wire 2 0 ALU0 [1:0] $end
+$scope module CU $end
+$var wire 3 1 funct3 [2:0] $end
+$var wire 1 % funct7 $end
+$var wire 7 2 opcode [6:0] $end
+$var reg 2 3 ALU0 [1:0] $end
+$var reg 1 / Asel $end
+$var reg 1 . BrUn $end
+$var reg 1 - Bsel $end
+$var reg 1 , Mem_write $end
+$var reg 1 + PCsel $end
+$var reg 1 * RegWrite $end
+$var reg 2 4 Wbsel [1:0] $end
+$upscope $end
+$scope module dp $end
+$var wire 2 5 ALU0 [1:0] $end
+$var wire 1 / Asel $end
+$var wire 1 . BrUn $end
+$var wire 1 - Bsel $end
+$var wire 1 , Mem_write $end
+$var wire 1 + PCsel $end
+$var wire 1 * RegWrite $end
+$var wire 2 6 Wbsel [1:0] $end
+$var wire 1 ! clk $end
+$var wire 3 7 f3 [2:0] $end
+$var wire 1 % f7 $end
+$var wire 1 " rst $end
+$var wire 32 8 pc_to_counter [31:0] $end
+$var wire 32 9 mux_to_pc [31:0] $end
+$var wire 32 : muxB_to_ALU [31:0] $end
+$var wire 32 ; muxA_to_ALU [31:0] $end
+$var wire 32 < instruction [31:0] $end
+$var wire 32 = imm_to_ALU [31:0] $end
+$var wire 32 > counter_to_mux [31:0] $end
+$var wire 4 ? alucon_to_alu [3:0] $end
+$var wire 32 @ RegisterFileB_to_cmp [31:0] $end
+$var wire 32 A RegisterFileA_to_cmp [31:0] $end
+$var wire 32 B DMEM_output [31:0] $end
+$var wire 1 ' BrLT $end
+$var wire 1 ( BrEq $end
+$var wire 32 C ALU_to_DMEM [31:0] $end
+$var reg 5 D AddrA [4:0] $end
+$var reg 5 E AddrB [4:0] $end
+$var reg 5 F AddrD [4:0] $end
+$var reg 32 G WriteBack [31:0] $end
+$var reg 32 H inst [31:0] $end
+$var reg 32 I pc_to_ALU [31:0] $end
+$var reg 32 J pc_to_imem [31:0] $end
+$scope module ALU_mux_A $end
+$var wire 32 K b [31:0] $end
+$var wire 1 / select $end
+$var wire 32 L a [31:0] $end
+$var reg 32 M res [31:0] $end
+$upscope $end
+$scope module ALU_mux_B $end
+$var wire 1 - select $end
+$var wire 32 N b [31:0] $end
+$var wire 32 O a [31:0] $end
+$var reg 32 P res [31:0] $end
+$upscope $end
+$scope module alu $end
+$var wire 32 Q operand_a [31:0] $end
+$var wire 32 R operand_b [31:0] $end
+$var wire 4 S operation [3:0] $end
+$var reg 32 T alu_result [31:0] $end
+$var reg 1 U is_zero $end
+$upscope $end
+$scope module alu_ctrl $end
+$var wire 2 V ALUO [1:0] $end
+$var wire 3 W func3 [2:0] $end
+$var wire 1 % func7 $end
+$var reg 4 X res [3:0] $end
+$upscope $end
+$scope module comparator $end
+$var wire 1 . BrUn $end
+$var wire 32 Y operandB [31:0] $end
+$var wire 32 Z operandA [31:0] $end
+$var reg 1 ( equal $end
+$var reg 1 ' less $end
+$upscope $end
+$scope module dmem $end
+$var wire 32 [ address [31:0] $end
+$var wire 1 ! clk $end
+$var wire 32 \ read_data [31:0] $end
+$var wire 1 , write_enable $end
+$var wire 32 ] write_data [31:0] $end
+$upscope $end
+$scope module imem $end
+$var wire 32 ^ PC [31:0] $end
+$var wire 32 _ instruction [31:0] $end
+$upscope $end
+$scope module imm_gen $end
+$var wire 32 ` instruction [31:0] $end
+$var reg 32 a imm [31:0] $end
+$upscope $end
+$scope module increase $end
+$var wire 32 b a [31:0] $end
+$var reg 32 c b [31:0] $end
+$upscope $end
+$scope module pc_mux $end
+$var wire 32 d a [31:0] $end
+$var wire 32 e b [31:0] $end
+$var wire 1 + select $end
+$var reg 32 f res [31:0] $end
+$upscope $end
+$scope module program_counter $end
+$var wire 1 ! clk $end
+$var wire 32 g next_address [31:0] $end
+$var wire 1 " rst $end
+$var reg 32 h current_address [31:0] $end
+$upscope $end
+$scope module regs $end
+$var wire 5 i Ra [4:0] $end
+$var wire 5 j Rb [4:0] $end
+$var wire 5 k Rd [4:0] $end
+$var wire 1 * RegWrite $end
+$var wire 1 ! clk $end
+$var wire 32 l data [31:0] $end
+$var wire 1 " rst $end
+$var reg 32 m Rs1 [31:0] $end
+$var reg 32 n Rs2 [31:0] $end
+$scope begin $ivl_for_loop0 $end
+$var reg 32 o i [31:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b100000 o
+b0 n
+b0 m
+b0 l
+b111 k
+b111 j
+b0 i
+b0 h
+b100 g
+b100 f
+b0 e
+b100 d
+b100 c
+b0 b
+b111 a
+b11100000000001110010011 `
+b11100000000001110010011 _
+b0 ^
+b0 ]
+bx \
+b0 [
+b0 Z
+b0 Y
+bx X
+b0 W
+bz V
+xU
+b0 T
+bx S
+b111 R
+b0 Q
+b111 P
+b0 O
+b111 N
+b0 M
+b0 L
+b0 K
+b0 J
+b0 I
+b11100000000001110010011 H
+b0 G
+b111 F
+b111 E
+b0 D
+b0 C
+bx B
+b0 A
+b0 @
+bx ?
+b100 >
+b111 =
+b11100000000001110010011 <
+b0 ;
+b111 :
+b100 9
+b0 8
+b0 7
+b1 6
+bz 5
+b1 4
+b0 3
+b10011 2
+b0 1
+b0 0
+0/
+0.
+1-
+0,
+0+
+1*
+b1 )
+1(
+0'
+b0 &
+0%
+b11100000000001110010011 $
+b10011 #
+1"
+0!
+$end
+#10
+b100000 o
+1!
+#20
+0!
+#30
+b100000 o
+1!
+#40
+0!
+#50
+b100000 o
+1!
+#60
+0!
+#70
+b100000 o
+1!
+#80
+0!
+#90
+b100000 o
+1!
+#100
+0!

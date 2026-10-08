@@ -1,4 +1,4 @@
-module control_unit (
+module control_unit(
     input  logic [6:0] opcode,
     input  logic [2:0] funct3,
     input  logic funct7,
@@ -9,8 +9,6 @@ module control_unit (
     output logic Bsel,
     output logic Mem_write,
     output logic [1:0] ALU0,
-    output logic [2 : 0] funct3,
-    output logic funct7,
     output logic [1:0] Wbsel
 );
 
