@@ -34,6 +34,20 @@ module datapath (
     logic [31 : 0] DMEM_output;
     logic [31 : 0] WriteBack;
     logic [3 : 0] alucon_to_alu;
+    logic [6 : 0] opcode;
+    logic [2 : 0] func3;
+    logic func7;
+    logic BrEq;
+    logic BrLT;
+
+    logic PCsel;
+    logic RegWrite;
+    logic BrUn;
+    logic Asel;
+    logic Bsel;
+    logic Mem_write;
+    logic [1:0] ALU0;
+    logic [1:0] Wbsel;
 
 
     //////////////////////////////////////////////////
@@ -46,6 +60,9 @@ module datapath (
         pc_to_imem = pc_to_counter;
         inst = instruction;
         pc_to_ALU = pc_to_counter;
+        opcode = inst [6 : 0];
+        func3 = inst [14 : 12];
+        func7 = inst[30];
     end
 
     mux2_1 pc_mux (
@@ -147,6 +164,30 @@ module datapath (
         .clk(clk),
         .write_enable(Mem_write)
     );
+
+
+
+    /////////////////////////////////////////////////////////////
+    // controller
+
+
+
+    control_unit CU(
+        .opcode(opcode),
+        .funct3(func3),
+        .funct7(func7),
+        .ALU0(ALU0),
+        .Asel(Asel),
+        .Bsel(Bsel),
+        .BrEq(BrEq),
+        .BrLT(BrLT),
+        .PCsel(PCsel),
+        .RegWrite(RegWrite),
+        .BrUn(BrUn),
+        .Mem_write(Mem_write),
+        .Wbsel(Wbsel)
+
+    )
 
 
     //////////////////////////////////////////////
