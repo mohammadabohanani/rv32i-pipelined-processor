@@ -17,11 +17,12 @@ module cpu_tb;
         clk = 0;
         rst = 1;
 
-        #0;
-
-        rst = 1;
-
-        #100;
+        repeat(2) @(posedge clk);
+        
+        @(negedge clk);
+        rst = 0;
+        
+        #200;
 
         $finish;
     end

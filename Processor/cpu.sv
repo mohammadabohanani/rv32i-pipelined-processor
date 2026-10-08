@@ -37,7 +37,8 @@ module cpu(
         .Wbsel(Wbsel),
         .clk(clk),
         .rst(rst),
-        .inst(inst)
+        .inst(inst),
+        .ALU0(ALU0)
     );
 
 
