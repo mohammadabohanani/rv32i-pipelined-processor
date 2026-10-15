@@ -35,15 +35,10 @@ module ALU_tb;
         $dumpfile("ALU_tb.vcd");
         $dumpvars(0, ALU_tb);
 
-        a = 17;
-        b = 13;
-        op = 3;
-        check_result(4);
-
-        a = 5;
-        b = 8;
-        op = 6;
-        check_result(0);
+        a = -32;
+        b = 1027;
+        op = 7;
+        check_result(-4);
 
         $finish;
     end

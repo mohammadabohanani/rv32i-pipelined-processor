@@ -5,25 +5,26 @@ module comparator(
     output logic equal,
     output logic less
 );
-     
+
+
     always_comb begin
 
-        equal = 0;
-        less = 0;
+        //less = 0;
 
-        if (operandA == operandB) begin
-            equal = 1;
+        equal = (operandA == operandB);
+
+
+        if (BrUn == 1) begin
+            less = ($unsigned(operandA) < $unsigned(operandB));
         end
 
-        if (operandA < operandB && BrUn == 1) begin
-            less = 1;
-        end
-
-        if ($signed(operandA) < $signed(operandB) && BrUn == 0) begin
-            less = 1;
+        else begin
+            less = ($signed(operandA) < $signed(operandB));
         end
         
     end
+
+    
 
 
 endmodule

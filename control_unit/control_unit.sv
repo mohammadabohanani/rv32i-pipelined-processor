@@ -45,7 +45,7 @@ module control_unit(
                 Asel     = 0;
                 Bsel     = 1;
                 Wbsel    = 1;
-                ALU0     = 0;
+                ALU0     = 3;
             end
 
             // Load instructions
@@ -103,8 +103,22 @@ module control_unit(
             7'b1101111: begin
                 RegWrite = 1;
                 PCsel    = 1;
+                Asel = 1;
+                Bsel = 1;
                 Wbsel    = 2;
                 ALU0      = 0;
+            end
+
+            //jalr
+
+            7'b1100111: begin;
+            RegWrite = 1;
+            PCsel    = 1;
+            Asel     = 0;
+            Bsel     = 1;
+            Wbsel    = 2;
+            ALU0     = 0;
+
             end
 
 

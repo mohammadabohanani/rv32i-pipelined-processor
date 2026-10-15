@@ -54,7 +54,37 @@ always_comb begin
 
             endcase
         end
+            
+
+            2'b11: begin
+                case (func3)
+
+        3'b000: res = 4'd2;  // ADDI
+
+        3'b001: res = 4'd5;  // SLLI
+
+        3'b010: res = 4'd8;  // SLTI
+
+        3'b011: res = 4'd9;  // SLTIU
+
+        3'b100: res = 4'd4;  // XORI
+
+        3'b101: begin
+            if (func7 == 1)
+                res = 4'd7;  // SRAI
+            else
+                res = 4'd6;  // SRLI
+        end
+
+        3'b110: res = 4'd1;  // ORI
+
+        3'b111: res = 4'd0;  // ANDI
+
     endcase
+end
+
+endcase
+
 end
 
 
