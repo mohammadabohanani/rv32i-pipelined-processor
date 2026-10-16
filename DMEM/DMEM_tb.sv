@@ -1,42 +1,26 @@
-module data_memory_tb;
-    logic clk;
-    logic [31 : 0] write_data;
-    logic write_enable;
-    logic [31 : 0] address;
-    logic [31 : 0] read_data;
+module tb;
+    logic clk = 0;
+    logic we, load_unsigned;
+    logic [1:0] size;
+    logic [31:0] address, write_data, read_data;
 
-    data_memory dut(
-        .clk(clk),
-        .write_data(write_data),
-        .write_enable(write_enable),
-        .address(address),
-        .read_data(read_data)
-    );
-
-    always #10 clk = ~clk;
-
+    data_memory dut (
+    .clk(clk),
+    .write_enable(we),          // use your tb signal names here
+    .size(size),
+    .load_unsigned(load_unsigned),
+    .address(address),
+    .write_data(write_data),
+    .read_data(read_data)
+);
+    always #5 clk = ~clk;
 
     initial begin
-        clk = 0;
-        write_data = 0;
-        write_enable = 0;
-        address = 0;
-
-        #20;
-        write_enable = 1;
-        write_data = 13;
-        address = 4;
-
-        #20;
-
-        write_enable = 0;
-        address = 4;
-
-        #20;
-
-        $display("read: %d ", read_data);
-
+        we = 1; size = 2; load_unsigned = 0;
+        address = 32'h64; write_data = 32'hDEADBEEF;
+        @(posedge clk); #1;
+        we = 0;
+        $display("read_data = %h (expect deadbeef)", read_data);
+        $finish;
     end
-
-
 endmodule

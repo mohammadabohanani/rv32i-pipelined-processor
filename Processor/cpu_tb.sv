@@ -27,7 +27,7 @@ initial begin
 
     fork
         begin
-            wait (dut.dp.regs.register[31] == 1);
+            wait (x31 == 1);
 
             for (int i = 0; i < 10; i++) begin 
                 if (dut.dp.dmem.memory[i] == 1) begin
@@ -41,15 +41,16 @@ initial begin
 
             if (failed == 0) begin
                 $display("==========================");
-                $display("  ALL TESTS PASSED 12/12  ");
+                $display("  ALL TESTS PASSED 10/10  ");
                 $display("==========================");
             end
         end
 
-        begin
-            #10000;
-            $display("FAIL: timeout waiting for register x31");
-        end
+begin
+    #10000;
+    $display("FAIL: timeout waiting for register x31");
+    $display("%d ", x31);
+end
     join_any
     
     disable fork;

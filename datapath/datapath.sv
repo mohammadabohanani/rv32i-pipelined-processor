@@ -11,6 +11,8 @@ module datapath (
     input logic [1 : 0] Wbsel,
     input logic clk,
     input logic rst,
+    input logic load_unsigned,
+    input logic [1 : 0] size,
     output logic [31 : 0]inst,
     output logic BrEq,
     output logic BrLT
@@ -145,7 +147,9 @@ module datapath (
         .write_data(RegisterFileB_to_cmp),
         .read_data(DMEM_output),
         .clk(clk),
-        .write_enable(Mem_write)
+        .write_enable(Mem_write),
+        .size(size),
+        .load_unsigned(load_unsigned)
     );
 
 

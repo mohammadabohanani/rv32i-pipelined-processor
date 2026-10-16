@@ -14,6 +14,8 @@ module cpu(
     logic BrUn;
     logic Asel;
     logic Bsel;
+    logic [1 : 0] size;
+    logic load_unsigned;
     logic Mem_write;
     logic [1:0] ALU0;
     logic [1:0] Wbsel;
@@ -38,7 +40,9 @@ module cpu(
         .clk(clk),
         .rst(rst),
         .inst(inst),
-        .ALU0(ALU0)
+        .ALU0(ALU0),
+        .size(size),
+        .load_unsigned(load_unsigned)
     );
 
 
@@ -55,7 +59,9 @@ module cpu(
         .Wbsel(Wbsel),
         .ALU0(ALU0),
         .BrEq(br_eq),
-        .BrLT(br_lt)
+        .BrLT(br_lt),
+        .size(size),
+        .load_unsigned(load_unsigned)
     );
 
 
