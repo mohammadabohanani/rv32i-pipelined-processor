@@ -30,6 +30,8 @@ module datapath (
     logic [31 : 0] instruction;
     logic [31 : 0] instruction_ID;
     logic [31 : 0] instruction_EXE;
+    logic [31 : 0] instruction_MEM;
+    logic [31 : 0] instruction_WB;
     logic [4 : 0] AddrD_EXE;
     logic [4 : 0] AddrD_MEM;
     logic [4 : 0] AddrD_WB;
@@ -63,6 +65,11 @@ module datapath (
     logic load_unsigned_MEM;
     logic RegWrite_MEM;
     logic RegWrite_WB;
+    logic [31 : 0] Rs1_updated;
+    logic [31 : 0] Rs2_updated;
+    logic [1 : 0] forward_a;
+    logic [1 : 0] forward_b;
+    logic [31 : 0] fw_MEM;
 
 
     //////////////////////////////////////////////////
@@ -72,6 +79,8 @@ module datapath (
         if (rst) begin
             instruction_ID <= 0;
             instruction_EXE <= 0;
+            instruction_MEM <= 0;
+            instruction_WB <= 0;
             counter_to_WB_ID <= 0;
             counter_to_WB_EXE <= 0;
             counter_to_WB_MEM <= 0;
@@ -111,7 +120,7 @@ module datapath (
             ALU_to_WB_WB <= ALU_to_WB_MEM;
             Rs1_EXE <= RegisterFileA_to_cmp;
             Rs2_EXE <= RegisterFileB_to_cmp;
-            Rs2_MEM <= Rs2_EXE;
+            Rs2_MEM <= Rs2_updated;
             imm_to_ALU_EXE <= imm_to_ALU;
             DMEM_output_WB <= DMEM_output;
             AddrD_EXE <= instruction_ID [11 : 7];
@@ -124,6 +133,8 @@ module datapath (
             size_MEM <= size;
             RegWrite_MEM <= RegWrite;
             RegWrite_WB <= RegWrite_MEM;
+            instruction_MEM <= instruction_EXE;
+            instruction_WB <= instruction_MEM;
         end
     end
 
@@ -139,6 +150,14 @@ module datapath (
         pc_to_ALU = pc_to_counter;
         counter_to_WB = counter_to_mux;
         ALU_to_WB = ALU_to_DMEM;
+
+
+        if (Wbsel_MEM == 2) begin
+            fw_MEM = counter_to_WB_MEM;
+        end
+        else begin
+            fw_MEM = ALU_to_DMEM_MEM;
+        end
     end
 
     mux2_1 pc_mux (
@@ -194,9 +213,36 @@ module datapath (
     ////////////////////////////////////////////////////////////
     //excute
 
+    forward fw(
+        .Rs1(instruction_EXE[19:15]),
+        .Rs2(instruction_EXE[24:20]),
+        .Mem_reg(instruction_MEM[11 : 7]),
+        .wb_reg(instruction_WB[11 : 7]),
+        .WR1(RegWrite_MEM),
+        .WR2(RegWrite_WB),
+        .forward_a(forward_a),
+        .forward_b(forward_b)
+    );
+
+    mux3_1 exe_mux_A(
+        .a(Rs1_EXE),
+        .b(fw_MEM),
+        .c(WriteBack),
+        .sel(forward_a),
+        .out(Rs1_updated)
+    );
+
+    mux3_1 exe_mux_B(
+        .a(Rs2_EXE),
+        .b(fw_MEM),
+        .c(WriteBack),
+        .sel(forward_b),
+        .out(Rs2_updated)
+    );
+
     comparator comparator(
-        .operandA(Rs1_EXE),
-        .operandB(Rs2_EXE),
+        .operandA(Rs1_updated),
+        .operandB(Rs2_updated),
         .BrUn(BrUn),
         .equal(BrEq),
         .less(BrLT)
@@ -204,14 +250,14 @@ module datapath (
 
     mux2_1 ALU_mux_A (
         .b(pc_to_ALU_EXE),
-        .a(Rs1_EXE),
+        .a(Rs1_updated),
         .res(muxA_to_ALU),
         .select(Asel)
     );
 
     mux2_1 ALU_mux_B (
         .b(imm_to_ALU_EXE),
-        .a(Rs2_EXE),
+        .a(Rs2_updated),
         .res(muxB_to_ALU),
         .select(Bsel)
     );
