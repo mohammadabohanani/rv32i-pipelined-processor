@@ -155,6 +155,12 @@ module datapath (
                 pc_to_ALU_EXE <= 0;
                 counter_to_WB_EXE <= 0;
             end
+
+            if (PCsel) begin
+                instruction_EXE <= 0;
+                instruction_ID <= 0;
+                AddrD_EXE <= 0;
+            end
         end
     end
 
