@@ -241,6 +241,7 @@ module datapath (
     //excute
 
     hazard_detection hd(
+        .opcode_ID(instruction_ID[6 : 0]),
         .opcode(instruction_EXE[6 : 0]),
         .Rs1(AddrA),
         .Rs2(AddrB),

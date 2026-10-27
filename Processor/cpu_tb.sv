@@ -41,7 +41,7 @@ initial begin
 
             if (failed == 0) begin
                 $display("==========================");
-                $display("  ALL TESTS PASSED 10/10  ");
+                $display("  ALL TESTS PASSED  ");
                 $display("==========================");
             end
         end

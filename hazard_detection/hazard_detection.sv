@@ -1,6 +1,7 @@
 module hazard_detection (
 
     input logic [6 : 0] opcode,
+    input logic [6 : 0] opcode_ID,
     input logic [4 : 0] Rd,
     input logic [4 : 0] Rs1,
     input logic [4 : 0] Rs2,
@@ -20,12 +21,12 @@ always_comb begin
     Rs1_use = 0;
     Rs2_use = 0;
 
-    if (opcode == 7'b0110011 || opcode == 7'b0100011 || opcode == 7'b1100011) begin
+    if (opcode_ID == 7'b0110011 || opcode_ID == 7'b0100011 || opcode_ID == 7'b1100011) begin
         Rs1_use = 1;
         Rs2_use = 1;
     end
 
-    else if (opcode == 7'b0010011 || opcode == 7'b0000011 || opcode == 7'b1100111) begin
+    else if (opcode_ID == 7'b0010011 || opcode_ID == 7'b0000011 || opcode_ID == 7'b1100111) begin
         Rs1_use = 1;
         Rs2_use = 0;
     end
