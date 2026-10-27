@@ -70,12 +70,16 @@ module datapath (
     logic [1 : 0] forward_a;
     logic [1 : 0] forward_b;
     logic [31 : 0] fw_MEM;
+    logic pc_write;
+    logic stall;
+    logic freeze_ID;
 
 
     //////////////////////////////////////////////////
     //pipelining
 
     always_ff @(posedge clk, posedge rst) begin
+
         if (rst) begin
             instruction_ID <= 0;
             instruction_EXE <= 0;
@@ -106,6 +110,7 @@ module datapath (
             RegWrite_MEM <= 0;
             RegWrite_WB <= 0;
         end
+
         else begin
             instruction_ID <= instruction;
             instruction_EXE <= instruction_ID;
@@ -135,6 +140,21 @@ module datapath (
             RegWrite_WB <= RegWrite_MEM;
             instruction_MEM <= instruction_EXE;
             instruction_WB <= instruction_MEM;
+
+            if (freeze_ID) begin
+                instruction_ID <= instruction_ID;
+                pc_to_ALU_ID <= pc_to_ALU_ID;
+                counter_to_WB_ID <= counter_to_WB_ID;
+            end
+
+            if (stall) begin
+                instruction_EXE <= 0;
+                imm_to_ALU_EXE <= 0;
+                Rs1_EXE <= 0;
+                Rs2_EXE <= 0;
+                pc_to_ALU_EXE <= 0;
+                counter_to_WB_EXE <= 0;
+            end
         end
     end
 
@@ -171,7 +191,8 @@ module datapath (
         .next_address(mux_to_pc),
         .current_address(pc_to_counter),
         .clk(clk),
-        .rst(rst)
+        .rst(rst),
+        .pc_write(pc_write)
     );
 
     
@@ -212,6 +233,16 @@ module datapath (
 
     ////////////////////////////////////////////////////////////
     //excute
+
+    hazard_detection hd(
+        .opcode(instruction_EXE[6 : 0]),
+        .Rs1(AddrA),
+        .Rs2(AddrB),
+        .Rd(instruction_EXE[11 : 7]),
+        .pc_write(pc_write),
+        .stall(stall),
+        .freeze_ID(freeze_ID)
+    );
 
     forward fw(
         .Rs1(instruction_EXE[19:15]),

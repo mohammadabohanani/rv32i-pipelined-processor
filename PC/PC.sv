@@ -1,6 +1,7 @@
 module PC (
     input logic clk,
     input logic rst,
+    input logic pc_write,
     input logic [31 : 0] next_address,
     output logic [31 : 0] current_address
 );
@@ -9,7 +10,9 @@ module PC (
             current_address <= 0; 
         end
         else begin
-            current_address <= next_address;
+            if (pc_write) begin
+                current_address <= next_address;
+            end
         end
     end
 
