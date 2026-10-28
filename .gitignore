@@ -2,3 +2,4 @@
 *.fst
 *.out
 .DS_Store
+.vscode/
