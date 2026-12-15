@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 850" width="1500" height="850" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+  <filter id="rough" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#222" stroke-width="1.8"/></marker>
+  <marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1565c0" stroke-width="1.8"/></marker>
+  <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#2e7d32" stroke-width="1.8"/></marker>
+  <marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#c62828" stroke-width="1.8"/></marker>
+  <marker id="mp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#7b1fa2" stroke-width="1.8"/></marker>
+  <style>
+    .t{font-family:'Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive,sans-serif;font-size:15px;fill:#222;text-anchor:middle}
+    .h{font-size:18px;font-weight:bold}
+    .s{font-size:12px}
+    .xs{font-size:11px}
+    .l{text-anchor:start}
+    .e{text-anchor:end}
+    .red{fill:#c62828}.blu{fill:#1565c0}.grn{fill:#2e7d32}.pur{fill:#7b1fa2}
+    .bx{fill:#fff;stroke:#222;stroke-width:2}
+    .reg{fill:#cfd8dc;stroke:#222;stroke-width:2}
+    .dash{fill:none;stroke:#555;stroke-width:2;stroke-dasharray:8 6}
+    .w{fill:none;stroke:#222;stroke-width:2;marker-end:url(#mk)}
+    .nm{marker-end:none}
+    .wb{fill:none;stroke:#1565c0;stroke-width:2.5;marker-end:url(#mb)}
+    .wg{fill:none;stroke:#2e7d32;stroke-width:2.5;marker-end:url(#mg)}
+    .wr{fill:none;stroke:#c62828;stroke-width:2.2;stroke-dasharray:7 4;marker-end:url(#mr)}
+    .wp{fill:none;stroke:#7b1fa2;stroke-width:2;stroke-dasharray:7 4;marker-end:url(#mp)}
+    .both{marker-start:url(#mp)}
+  </style>
+</defs>
+
+<rect width="1500" height="850" fill="#fff"/>
+
+<!-- stage bands -->
+<g opacity="0.55">
+  <rect x="28" y="78" width="292" height="468" fill="#fff8e1"/>
+  <rect x="353" y="78" width="302" height="468" fill="#e3f2fd"/>
+  <rect x="683" y="78" width="382" height="468" fill="#e8f5e9"/>
+  <rect x="1093" y="78" width="202" height="468" fill="#fce4ec"/>
+  <rect x="1323" y="78" width="150" height="468" fill="#ede7f6"/>
+</g>
+
+<!-- ============ SHAPES + WIRES (wobbly) ============ -->
+<g filter="url(#rough)">
+  <!-- outlines -->
+  <rect class="dash" x="8" y="8" width="1484" height="834" rx="14"/>
+  <rect class="dash" x="20" y="44" width="1460" height="612" rx="10"/>
+
+  <!-- pipeline registers -->
+  <rect class="reg" x="325" y="115" width="28" height="425" rx="4"/>
+  <rect class="reg" x="655" y="115" width="28" height="425" rx="4"/>
+  <rect class="reg" x="1065" y="115" width="28" height="425" rx="4"/>
+  <rect class="reg" x="1295" y="115" width="28" height="425" rx="4"/>
+
+  <!-- IF -->
+  <polygon class="bx" points="50,180 94,195 94,245 50,260"/>
+  <rect class="bx" x="110" y="190" width="60" height="60" rx="6"/>
+  <rect class="bx" x="100" y="320" width="50" height="40" rx="6"/>
+  <rect class="bx" x="210" y="170" width="100" height="100" rx="6"/>
+
+  <!-- ID -->
+  <rect class="bx" x="370" y="150" width="110" height="110" rx="6"/>
+  <rect class="bx" x="370" y="320" width="90" height="60" rx="6"/>
+  <rect class="bx" x="510" y="450" width="110" height="70" rx="6" style="stroke:#c62828"/>
+
+  <!-- EX -->
+  <polygon class="bx" points="730,150 770,160 770,220 730,230"/>
+  <polygon class="bx" points="730,310 770,320 770,380 730,390"/>
+  <rect class="bx" x="715" y="245" width="80" height="50" rx="6"/>
+  <rect class="bx" x="830" y="235" width="70" height="50" rx="6"/>
+  <polygon class="bx" points="890,130 926,140 926,190 890,200"/>
+  <polygon class="bx" points="890,310 926,320 926,370 890,380"/>
+  <polygon class="bx" points="975,200 1045,225 1045,295 975,320"/>
+  <rect class="bx" x="965" y="395" width="100" height="45" rx="6"/>
+
+  <!-- MEM -->
+  <rect class="bx" x="1130" y="170" width="130" height="110" rx="6"/>
+
+  <!-- WB -->
+  <polygon class="bx" points="1385,180 1421,190 1421,270 1385,280"/>
+
+  <!-- Control unit -->
+  <rect class="bx" x="520" y="690" width="520" height="100" rx="8" style="fill:#f3e5f5;stroke:#7b1fa2"/>
+
+  <!-- legend box -->
+  <rect class="bx" x="1215" y="668" width="266" height="166" rx="6" style="fill:#fffef7"/>
+
+  <!-- ===== data wires (black) ===== -->
+  <path class="w" d="M94,220 H110"/>
+  <path class="w" d="M170,220 H210"/>
+  <path class="w" d="M190,220 V340 H150"/>
+  <path class="w" d="M100,340 H34 V235 H50"/>
+  <path class="w" d="M310,220 H325"/>
+  <path class="w" d="M353,185 H370"/>
+  <path class="w" d="M353,350 H370"/>
+  <path class="w" d="M353,465 H510"/>
+  <path class="w" d="M480,165 H655"/>
+  <path class="w" d="M480,235 H520 V325 H655"/>
+  <path class="w" d="M460,350 H500 V430 H655"/>
+  <path class="w" d="M683,165 H730"/>
+  <path class="w" d="M683,325 H730"/>
+  <path class="w" d="M683,125 H870 V180 H890"/>
+  <path class="w" d="M683,430 H880 V360 H890"/>
+  <path class="w nm" d="M770,190 H800"/>
+  <path class="w" d="M800,190 V150 H890"/>
+  <path class="w" d="M800,190 H850 V235"/>
+  <path class="w nm" d="M770,350 H800"/>
+  <path class="w" d="M800,350 V325 H890"/>
+  <path class="w" d="M800,350 H870 V285"/>
+  <path class="w" d="M800,350 V480 H1065"/>
+  <path class="w" d="M926,165 H950 V230 H975"/>
+  <path class="w" d="M926,345 H950 V290 H975"/>
+  <path class="w" d="M1015,395 V308"/>
+  <path class="w" d="M750,245 V226"/>
+  <path class="w" d="M750,295 V314"/>
+  <path class="w" d="M1045,260 H1065"/>
+  <path class="w" d="M1055,260 V95 H72 V188"/>
+  <path class="w" d="M1093,200 H1130"/>
+  <path class="w" d="M1093,250 H1130"/>
+  <path class="w" d="M1260,225 H1295"/>
+  <path class="w" d="M1093,320 H1295"/>
+  <path class="w" d="M1093,345 H1295"/>
+  <path class="w" d="M1323,200 H1385"/>
+  <path class="w" d="M1323,230 H1385"/>
+  <path class="w" d="M1323,260 H1385"/>
+  <path class="w" d="M669,540 V690"/>
+
+  <!-- ===== forwarding ===== -->
+  <path class="wb" d="M1079,540 V560 H706 V190 H730"/>
+  <path class="wb" d="M706,350 H730"/>
+  <path class="wg" d="M1421,230 H1455 V580 H470 V262"/>
+  <path class="wg" d="M694,580 V215 H730"/>
+  <path class="wg" d="M694,375 H730"/>
+
+  <!-- ===== hazard ===== -->
+  <path class="wr" d="M510,505 H353"/>
+  <path class="wr" d="M620,485 H655"/>
+  <path class="wr" d="M565,520 V625 H165 V252"/>
+
+  <!-- ===== control (purple dashed) ===== -->
+  <path class="wp both" d="M845,285 V690"/>
+  <path class="wp" d="M908,690 V375"/>
+  <path class="wp" d="M935,690 V112 H908 V134"/>
+  <path class="wp" d="M1015,690 V440"/>
+  <path class="wp" d="M520,715 H72 V253"/>
+  <path class="wp" d="M1040,715 H1190 V282"/>
+  <path class="wp" d="M1190,600 H1403 V278"/>
+
+  <!-- junction dots -->
+  <circle cx="800" cy="190" r="3.5" fill="#222"/>
+  <circle cx="800" cy="350" r="3.5" fill="#222"/>
+  <circle cx="1055" cy="260" r="3.5" fill="#222"/>
+  <circle cx="190" cy="220" r="3.5" fill="#222"/>
+
+  <!-- legend line samples -->
+  <path d="M1228,704 H1258" stroke="#222" stroke-width="2" fill="none"/>
+  <path d="M1228,720 H1258" stroke="#1565c0" stroke-width="2.5" fill="none"/>
+  <path d="M1228,736 H1258" stroke="#2e7d32" stroke-width="2.5" fill="none"/>
+  <path d="M1228,752 H1258" stroke="#c62828" stroke-width="2.2" stroke-dasharray="7 4" fill="none"/>
+  <path d="M1228,768 H1258" stroke="#7b1fa2" stroke-width="2" stroke-dasharray="7 4" fill="none"/>
+</g>
+
+<!-- ============ TEXT (clean) ============ -->
+<text class="t h" x="746" y="32">RV32I 5-Stage Pipelined RISC-V Processor</text>
+<text class="t l s" x="22" y="30">cpu (top)</text>
+<text class="t l s" x="34" y="62">datapath</text>
+
+<!-- stage headers -->
+<text class="t h" x="175" y="70">IF · Fetch</text>
+<text class="t h" x="500" y="70">ID · Decode</text>
+<text class="t h" x="875" y="70">EX · Execute</text>
+<text class="t h" x="1195" y="70">MEM · Memory</text>
+<text class="t h" x="1405" y="70">WB · Write Back</text>
+
+<!-- pipeline reg labels -->
+<text class="t s" transform="rotate(-90 339 327)" x="339" y="332">IF / ID</text>
+<text class="t s" transform="rotate(-90 669 327)" x="669" y="332">ID / EX</text>
+<text class="t s" transform="rotate(-90 1079 327)" x="1079" y="332">EX / MEM</text>
+<text class="t s" transform="rotate(-90 1309 327)" x="1309" y="332">MEM / WB</text>
+
+<!-- IF -->
+<text class="t xs" x="72" y="226">mux</text>
+<text class="t" x="140" y="226">PC</text>
+<text class="t" x="125" y="346">+4</text>
+<text class="t" x="260" y="216">Instruction</text>
+<text class="t" x="260" y="236">Memory</text>
+<text class="t xs red" x="248" y="412">taken branch / jump</text>
+<text class="t xs red" x="248" y="427">(PCsel = 1) flushes</text>
+<text class="t xs red" x="248" y="442">IF/ID and ID/EX</text>
+<text class="t xs red" x="285" y="618" style="text-anchor:end">pc_write (hold PC)</text>
+<text class="t xs pur" x="300" y="709">PCsel</text>
+<text class="t xs" x="560" y="89">branch / jump target = ALU result</text>
+
+<!-- ID -->
+<text class="t" x="425" y="200">Register</text>
+<text class="t" x="425" y="220">File</text>
+<text class="t xs" x="425" y="244">(write: WB stage)</text>
+<text class="t" x="415" y="347">Imm Gen</text>
+<text class="t xs" x="415" y="366">(own decoder)</text>
+<text class="t s red" x="565" y="470">Hazard</text>
+<text class="t s red" x="565" y="486">Detection</text>
+<text class="t xs red" x="565" y="508">stall·freeze·pc_write</text>
+<text class="t xs red" x="432" y="499">freeze_ID</text>
+<text class="t xs red" x="637" y="478">stall</text>
+<text class="t xs red" x="637" y="502">bubble</text>
+
+<!-- EX -->
+<text class="t xs" x="750" y="199">mux</text>
+<text class="t xs" x="750" y="359">mux</text>
+<text class="t s" x="755" y="265">Forward</text>
+<text class="t s" x="755" y="282">Unit</text>
+<text class="t s" x="865" y="256">Branch</text>
+<text class="t s" x="865" y="272">Compare</text>
+<text class="t xs" x="908" y="172">mux</text>
+<text class="t xs" x="908" y="350">mux</text>
+<text class="t" x="1008" y="268">ALU</text>
+<text class="t s" x="1015" y="422">ALU Ctrl</text>
+<text class="t xs" x="778" y="120">PC</text>
+<text class="t xs" x="760" y="476">Rs2 (store data)</text>
+<text class="t xs" x="778" y="424">imm</text>
+
+<!-- control labels near wires -->
+<text class="t xs pur e" x="841" y="600">BrEq, BrLT ↑</text>
+<text class="t xs pur e" x="841" y="613">BrUn ↓</text>
+<text class="t xs pur e" x="904" y="630">Bsel</text>
+<text class="t xs pur l" x="939" y="630">Asel</text>
+<text class="t xs pur l" x="1019" y="630">ALU0, f3, f7</text>
+<text class="t xs l" x="675" y="640">inst_EX (opcode, f3, f7)</text>
+
+<!-- forwarding labels -->
+<text class="t xs blu l" x="1100" y="553">MEM→EX fwd</text>
+<text class="t xs grn l" x="1210" y="574">WB→EX  /  WB→ID</text>
+
+<!-- MEM -->
+<text class="t" x="1195" y="220">Data</text>
+<text class="t" x="1195" y="240">Memory</text>
+<text class="t xs" x="1150" y="204">addr</text>
+<text class="t xs" x="1153" y="254">wdata</text>
+<text class="t xs" x="1240" y="314">ALU result</text>
+<text class="t xs" x="1240" y="339">PC+4</text>
+<text class="t xs pur l" x="1198" y="618">Mem_write, size, load_unsigned → DMEM</text>
+<text class="t xs pur l" x="1198" y="632">Wbsel → WB mux · RegWrite → regfile</text>
+
+<!-- WB -->
+<text class="t xs" x="1354" y="196">DMEM</text>
+<text class="t xs" x="1354" y="226">ALU</text>
+<text class="t xs" x="1354" y="256">PC+4</text>
+<text class="t xs" x="1403" y="233">mux</text>
+<text class="t xs grn" transform="rotate(-90 1468 420)" x="1468" y="424">WriteBack</text>
+
+<!-- control unit -->
+<text class="t h pur" x="780" y="722">Control Unit (independent)</text>
+<text class="t s" x="780" y="746">operates in EX · decodes inst_EX + BrEq / BrLT</text>
+<text class="t xs" x="780" y="768">→ PCsel, RegWrite, BrUn, Asel, Bsel, ALU0, Mem_write, Wbsel, size, load_unsigned</text>
+
+<!-- notes -->
+<text class="t s l" x="30" y="748" style="font-weight:bold">Design notes</text>
+<text class="t xs l" x="30" y="766">• Control Unit works in EX (its ID-stage inputs are latched)</text>
+<text class="t xs l" x="30" y="783">• Imm Gen has its own decoder, so it needs nothing from the CU</text>
+<text class="t xs l" x="30" y="800">• Branch/jump resolved in EX: PCsel = 1 sends ALU result to the PC</text>
+<text class="t xs l" x="30" y="817">• MEM/WB control signals are delayed through the pipeline regs</text>
+
+<!-- legend -->
+<text class="t s l" x="1228" y="686" style="font-weight:bold">Legend</text>
+<text class="t xs l" x="1266" y="708">data</text>
+<text class="t xs l blu" x="1266" y="724">forwarding MEM → EX</text>
+<text class="t xs l grn" x="1266" y="740">forwarding WB → EX / ID</text>
+<text class="t xs l red" x="1266" y="756">hazard: stall / hold / flush</text>
+<text class="t xs l pur" x="1266" y="772">control signals</text>
+<text class="t xs l" x="1228" y="793" style="font-weight:bold">pipeline reg contents</text>
+<text class="t xs l" x="1228" y="806">ID/EX: inst, PC, PC+4, Rs1, Rs2, imm</text>
+<text class="t xs l" x="1228" y="819">EX/MEM: inst, PC+4, ALU, Rs2, ctrl</text>
+<text class="t xs l" x="1228" y="831">MEM/WB: inst, PC+4, ALU, DMEM out, ctrl</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmYjVmOGI4ZS1kMTU5LTQwYWItODdkMC0zOTQzZDA1NGFhMWYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaC4HmAgAbQZzusD5a/HElLsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyY2RhMzYwNy1kZGNmLTQ4Y2MtOGZlNS00M2E0NGViOGFkOWZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoVUnz9TFU378nhpKEBuD2twAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggtKYZ4cQ//gGhNZsb5XzF+jkf9c9hN8nN+1nKh+zfUHGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEbQwmIKQ61ANofeFTSwmJ0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIbnaGb0OMdZ5nNvOgX5uFc4dTYsv3QQWDZMW/jJ02F8ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTWDZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZiNWY4YjhlLWQxNTktNDBhYi04N2QwLTM5NDNkMDU0YWExZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNlMTMzMGY3LTc1ZjAtNDYxZi04ZTdlLWY1NDRmMjYwNjA1MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC0phnhxD/+AaE1mxvlfMX6OR/1z2E3yc37WcqH7N9QcaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggSthAMOP3KCFPbX35JWjgH24J2PiiDycA7X5k9gKn6h6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggHSN1PoiPJlgDpWa9QefZSoyiR3OUUl6CFP8wvbawTcl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNu7aB56U2GTZsS/IIkQPF3sgGn3YqeOqPmNeDwIPtmNUAonCtajB4adCIzTvUtDt2ZotD8paCHRPYSRvGbUERA=</c2pa:manifest></metadata></svg>
