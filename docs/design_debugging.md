@@ -97,4 +97,4 @@ While running the branch and jump test suite (specifically Test #11 in the branc
 
 After adding a dedicated 7'b1100111 case for JALR in the control unit to assert the proper I-type immediate and target-selection signals, all tests in the suite passed:
 
-![fixing the bug](/images/Bug3_2.png)
+![fixing the bug](images/Bug3_2.png)
