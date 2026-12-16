@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "testbench",
+      "type": "pickString",
+      "description": "Which testbench do you want to run?",
+      "options": [
+        "ALU_tb",
+        "MUX2_tb",
+        "ImGen_tb",
+        "AluCon_tb",
+        "control_unit_tb",
+        "counter_tb",
+        "cmp_tb",
+        "IMEM_tb",
+        "DMEM_tb",
+        "datapath_tb",
+        "cpu_tb"
+      ],
+      "default": "datapath_tb"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Run SystemVerilog Simulation",
+      "type": "shell",
+      "command": "mkdir -p build && cp tests/testbenches/program.hex build/ && iverilog -g2012 -I src -s ${input:testbench} -o build/${input:testbench}.out src/*.sv tests/testbenches/${input:testbench}.sv && cd build && rm -f ${input:testbench}.vcd && vvp -n ${input:testbench}.out && surfer ${input:testbench}.vcd",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "/bin/sh",
+          "args": [
+            "-c"
+          ]
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
