@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "inputs": [
+        {
+            "id": "testbench",
+            "type": "pickString",
+            "description": "Which testbench do you want to run?",
+            "options": [
+                "ALU_tb",
+                "MUX2_tb",
+                "MUX3_tb",
+                "RegisterFile_tb",
+                "ImGen_tb",
+                "AluCon_tb",
+                "counter_tb",
+                "cmp_tb",
+                "IMEM_tb",
+                "DMEM_tb",
+                "forward_tb",
+                "hazard_detection_tb",
+                "datapath_tb",
+                "cpu_tb"
+            ],
+            "default": "datapath_tb"
+        }
+    ],
+    "tasks": [
+        {
+            "label": "Run SystemVerilog Simulation",
+            "type": "shell",
+            "command": "case '${input:testbench}' in ALU_tb) iverilog -g2012 -o sim.out ALU/ALU.sv ALU/ALU_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer ALU_tb.vcd ;; MUX2_tb) iverilog -g2012 -o sim.out MUX2TO1/MUX2.sv MUX2TO1/MUX2_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer MUX2_tb.vcd ;; MUX3_tb) iverilog -g2012 -o sim.out MUX3TO1/MUX3.sv MUX3TO1/MUX3_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer MUX3_tb.vcd ;; RegisterFile_tb) iverilog -g2012 -o sim.out RegisterFile/RegisterFile.sv RegisterFile/RegisterFile_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer RegisterFile_tb.vcd ;; ImGen_tb) iverilog -g2012 -o sim.out ImGen/ImGen.sv ImGen/ImGen_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer ImGen_tb.vcd ;; AluCon_tb) iverilog -g2012 -o sim.out ALU_controller/AluCon.sv ALU_controller/AluCon_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer AluCon_tb.vcd ;; counter_tb) iverilog -g2012 -o sim.out PC_counter/counter.sv PC_counter/counter_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer counter_tb.vcd ;; cmp_tb) iverilog -g2012 -o sim.out cmp/cmp.sv cmp/cmp_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer cmp_tb.vcd ;; IMEM_tb) iverilog -g2012 -o sim.out IMEM/IMEM.sv IMEM/IMEM_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer IMEM_tb.vcd ;; DMEM_tb) iverilog -g2012 -o sim.out DMEM/DMEM.sv DMEM/DMEM_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer DMEM_tb.vcd ;; forward_tb) iverilog -g2012 -o sim.out forward/forward.sv forward/forward_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer forward_tb.vcd ;; hazard_detection_tb) iverilog -g2012 -o sim.out hazard_detection/hazard_detection.sv hazard_detection/hazard_detection_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer hazard_detection_tb.vcd ;; datapath_tb) iverilog -g2012 -o sim.out ALU/ALU.sv MUX2TO1/MUX2.sv MUX3TO1/MUX3.sv RegisterFile/RegisterFile.sv ImGen/ImGen.sv ALU_controller/AluCon.sv PC/PC.sv PC_counter/counter.sv cmp/cmp.sv IMEM/IMEM.sv DMEM/DMEM.sv forward/forward.sv hazard_detection/hazard_detection.sv datapath/datapath.sv datapath/datapath_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer datapath_tb.vcd ;; cpu_tb) iverilog -g2012 -o sim.out ALU/ALU.sv MUX2TO1/MUX2.sv MUX3TO1/MUX3.sv RegisterFile/RegisterFile.sv ImGen/ImGen.sv ALU_controller/AluCon.sv PC/PC.sv PC_counter/counter.sv cmp/cmp.sv IMEM/IMEM.sv DMEM/DMEM.sv forward/forward.sv hazard_detection/hazard_detection.sv datapath/datapath.sv control_unit/control_unit.sv Processor/cpu.sv Processor/cpu_tb.sv && vvp sim.out && /opt/homebrew/bin/surfer cpu_tb.vcd ;; esac",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
