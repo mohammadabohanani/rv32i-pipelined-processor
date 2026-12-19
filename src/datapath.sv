@@ -73,6 +73,7 @@ module datapath (
     logic pc_write;
     logic stall;
     logic freeze_ID;
+    logic [31:0] jump_target;
 
 
     //////////////////////////////////////////////////
@@ -189,9 +190,16 @@ module datapath (
     mux2_1 pc_mux (
         .res(mux_to_pc),
         .a(counter_to_mux),
-        .b(ALU_to_DMEM),
+        .b(jump_target),
         .select(PCsel)
     );
+
+    always_comb begin
+    if (instruction_EXE[6:0] == 7'b1100111)
+        jump_target = ALU_to_DMEM & 32'hFFFFFFFE;
+    else
+        jump_target = ALU_to_DMEM;
+    end
 
     PC program_counter (
         .next_address(mux_to_pc),

@@ -7,10 +7,14 @@ always_comb begin
     imm = 0;
     case(instruction[6 : 0])
         7'b0010011: // I-type ALU
-            imm = {{20{instruction[31]}}, instruction[31:20]};
-        7'b0000011: // I-type 
-            imm = {{20{instruction[31]}}, instruction[31:20]};
 
+            imm = {{20{instruction[31]}}, instruction[31:20]};
+        7'b0000011: // I-type
+
+            imm = {{20{instruction[31]}}, instruction[31:20]};
+        7'b1100111: // I-type JALR
+
+            imm = {{20{instruction[31]}}, instruction[31:20]};
         7'b0100011: // S-type store
             imm = {{20{instruction[31]}},
                    instruction[31:25],
@@ -23,12 +27,6 @@ always_comb begin
                    instruction[30:25],
                    instruction[11:8],
                    1'b0};
-
-        7'b0110111: // U-type LUI
-            imm = {instruction[31:12], 12'b0};
-
-        7'b0010111: // U-type AUIPC
-            imm = {instruction[31:12], 12'b0};
 
         7'b1101111: // J-type JAL
             imm = {{11{instruction[31]}},

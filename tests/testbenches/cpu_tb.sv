@@ -4,7 +4,7 @@ module cpu_tb;
     
     wire [31:0] x31;
     logic failed;
-    
+    localparam int NUM_TESTS = 10;
     assign x31 = dut.dp.regs.register[31];
     
     cpu dut (
@@ -29,7 +29,7 @@ initial begin
         begin
             wait (x31 == 1);
 
-            for (int i = 0; i < 10; i++) begin 
+            for (int i = 0; i < NUM_TESTS; i++) begin 
                 if (dut.dp.dmem.memory[i] == 1) begin
                     $display("FAILED! Test %0d", i);
                     failed = 1;
