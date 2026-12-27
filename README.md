@@ -57,6 +57,10 @@ The testbench subsequently scans the designated memory locations to identify fai
 Verification considerations:
 Since this approach relies on the correct operation of branch instructions and S-type instructions (for conditional branching and storing failure indicators), these instructions were independently verified through manual simulation and waveform inspection before relying on the self-checking mechanism.
 
+## How to Run
+
+Simulations are pre-configured in `.vscode/tasks.json` using **Icarus Verilog** (`iverilog -g2012` / `vvp`) and **Surfer** for waveform viewing (requires a macOS/Linux `/bin/sh` environment with both tools installed). Open the repository in VS Code, run the default build task (**`Run SystemVerilog Simulation`**), and select a testbench from the dropdown menu (defaults to `datapath_tb`, with `cpu_tb` for full CPU verification and individual module testbenches such as `ALU_tb` and `control_unit_tb`). The task automatically creates a `build/` directory, copies `tests/testbenches/program.hex`, compiles all sources, runs the simulation, and opens the generated `.vcd` waveform in Surfer.
+
 Tools & Simulation
 * HDL: SystemVerilog
 * Simulator: Icarus Verilog
