@@ -4,28 +4,28 @@
     {
       "id": "testbench",
       "type": "pickString",
-      "description": "Which testbench do you want to run?",
+      "description": "Which testbench do you want to run? (file name in tests/testbenches/)",
       "options": [
         "ALU_tb",
-        "mux_tb",
-        "gen_tb",
-        "con_tb",
+        "MUX2_tb",
+        "ImGen_tb",
+        "AluCon_tb",
         "control_unit_tb",
-        "cnt_tb",
-        "comparator_tb",
-        "InstructionMemory_tb",
-        "tb",
+        "counter_tb",
+        "cmp_tb",
+        "IMEM_tb",
+        "DMEM_tb",
         "datapath_tb",
         "cpu_tb"
       ],
-      "default": "datapath_tb"
+      "default": "cpu_tb"
     }
   ],
   "tasks": [
     {
       "label": "Run SystemVerilog Simulation",
       "type": "shell",
-      "command": "mkdir -p build && cp tests/testbenches/program.hex build/ && iverilog -g2012 -I src -s ${input:testbench} -o build/${input:testbench}.out src/*.sv tests/testbenches/${input:testbench}.sv && cd build && rm -f ${input:testbench}.vcd && vvp -n ${input:testbench}.out && surfer ${input:testbench}.vcd",
+      "command": "mkdir -p build && cp tests/testbenches/program.hex build/ && f=tests/testbenches/${input:testbench}.sv && top=$(sed -n 's/^[[:space:]]*module[[:space:]]*\\([A-Za-z_][A-Za-z_0-9]*\\).*/\\1/p' $f | head -n 1) && { [ -n \"$top\" ] || { echo \"No module found in $f (is the file empty?)\"; false; }; } && iverilog -g2012 -I src -s $top -o build/$top.out src/*.sv $f && cd build && rm -f *.vcd && { vvp -n $top.out; rc=$?; v=$(ls -t *.vcd 2>/dev/null | head -n 1); [ -n \"$v\" ] && surfer \"$v\"; exit $rc; }",
       "options": {
         "cwd": "${workspaceFolder}",
         "shell": {
