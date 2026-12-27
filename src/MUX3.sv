@@ -7,7 +7,7 @@ module mux3_1(
 );
 
 always_comb begin
-    
+    out = 0;
     case (sel)
 
     0: out = a;

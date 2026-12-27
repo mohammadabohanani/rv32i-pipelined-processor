@@ -1,6 +1,8 @@
 # Initialization
 add x28, x0, x0      # x28 = 0 (Base address for DMEM)
 addi x29, x0, 1      # x29 = 1 (Error flag value)
+addi x30, x0, 2
+sw   x30, 48(x0)      # end marker
 
 # Test 0: BEQ (Taken)
 addi x1, x0, 5

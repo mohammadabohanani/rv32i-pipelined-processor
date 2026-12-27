@@ -4,7 +4,7 @@ module cpu_tb;
     
     wire [31:0] x31;
     logic failed;
-    localparam int NUM_TESTS = 10;
+    int i; 
     assign x31 = dut.dp.regs.register[31];
     
     cpu dut (
@@ -29,15 +29,18 @@ initial begin
         begin
             wait (x31 == 1);
 
-            for (int i = 0; i < NUM_TESTS; i++) begin 
-                if (dut.dp.dmem.memory[i] == 1) begin
-                    $display("FAILED! Test %0d", i);
-                    failed = 1;
-                end
-                else begin
-                    $display("PASS! Test %0d", i);
-                end
-            end
+            i = 0;
+while (i < 32 && dut.dp.dmem.memory[i] !== 2) begin
+    if (dut.dp.dmem.memory[i] !== 0) begin
+        $display("FAILED! Test %0d", i);
+        failed = 1;
+    end
+    i++;
+end
+if (i == 32) begin
+    $display("End marker not found");
+    failed = 1;
+end
 
             if (failed == 0) begin
                 $display("==========================");
@@ -56,6 +59,8 @@ end
     disable fork;
 
     #200;
+    if (failed || x31 !== 32'd1)
+        $fatal(1, "cpu_tb: FAILED");
     $finish;
 end
 

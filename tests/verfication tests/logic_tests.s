@@ -1,6 +1,8 @@
 # Initialization
 00000E33    # add x28, x0, x0      # x28 = 0 (Base address for DMEM)
 00100E93    # addi x29, x0, 1      # x29 = 1 (Error flag value)
+00200F13   # addi x30, x0, 2
+03E02823   # sw x30, 48(x0)      end marker (word 12)
 
 # Test 0: XOR
 00F00093    # addi x1, x0, 15      # 01111 (15)

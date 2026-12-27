@@ -26,7 +26,7 @@ always_comb begin
             end
         end
         9: begin
-            if (operand_a < operand_b) begin
+            if ((operand_a) < (operand_b)) begin
                 alu_result = 1;
             end
             else begin
