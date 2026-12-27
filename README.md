@@ -61,6 +61,16 @@ Since this approach relies on the correct operation of branch instructions and S
 
 Simulations are pre-configured in `.vscode/tasks.json` using **Icarus Verilog** (`iverilog -g2012` / `vvp`) and **Surfer** for waveform viewing (requires a macOS/Linux `/bin/sh` environment with both tools installed). Open the repository in VS Code, run the default build task (**`Run SystemVerilog Simulation`**), and select a testbench from the dropdown menu (defaults to `datapath_tb`, with `cpu_tb` for full CPU verification and individual module testbenches such as `ALU_tb` and `control_unit_tb`). The task automatically creates a `build/` directory, copies `tests/testbenches/program.hex`, compiles all sources, runs the simulation, and opens the generated `.vcd` waveform in Surfer.
 
+
+## Architecture & Debugging
+
+For the full 5-stage pipeline block diagram, the Control Unit / Immediate Generator decoupling rationale, and annotated Surfer waveforms walking through real bugs and fixes, see [`docs/design_debugging.md`](docs/design_debugging.md). Highlights include:
+
+- **CU & ImmGen decoupling:** Eliminated cross-stage dependencies by moving the Control Unit to EX and embedding an independent opcode decoder inside `ImmGen` in ID.
+- **Bug 1 — Branch PC-mux select:** Fixed a stuck `0` select line preventing `BEQ` from jumping to the branch target in the single-cycle baseline.
+- **Bug 2 — Load-use hazard stalling:** Split a shared opcode port in `hazard_detection.sv` into stage-specific `ID_opcode` and `EX_opcode` inputs so back-to-back load-to-branch sequences stall properly.
+- **Bug 3 — `JALR` control signals:** Separated `JALR` (`7'b1100111`) from `JAL` (`7'b1101111`) in `control_unit.sv` to support register-indirect I-type jump targets (`(Rs1 + imm) & ~1`).
+
 Tools & Simulation
 * HDL: SystemVerilog
 * Simulator: Icarus Verilog
